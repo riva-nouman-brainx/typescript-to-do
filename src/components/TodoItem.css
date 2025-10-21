@@ -1,0 +1,163 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  transition: all var(--transition-base);
+  animation: fadeIn 0.3s ease;
+  background: var(--color-surface);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-item:hover {
+  background: var(--color-surface-hover);
+}
+
+.todo-item.completed {
+  opacity: 0.6;
+}
+
+.todo-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+  color: white;
+}
+
+.checkbox:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+.checkbox.checked {
+  background: #000000;
+  border-color: #000000;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  word-break: break-word;
+  transition: all var(--transition-base);
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.edit-input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  outline: none;
+  background: var(--color-surface);
+}
+
+.todo-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.todo-item:hover .todo-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  color: var(--color-text-secondary);
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.edit-btn:hover {
+  background: #e8e8e8;
+  color: #000000;
+}
+
+.delete-btn:hover {
+  background: #e8e8e8;
+  color: #000000;
+}
+
+.save-btn {
+  background: #000000;
+  color: #ffffff;
+  opacity: 1;
+}
+
+.save-btn:hover {
+  background: #333333;
+}
+
+.cancel-btn {
+  background: #e8e8e8;
+  color: #000000;
+  opacity: 1;
+}
+
+.cancel-btn:hover {
+  background: #d0d0d0;
+}
+
+@media (max-width: 640px) {
+  .todo-item {
+    padding: var(--spacing-md);
+  }
+  
+  .todo-actions {
+    opacity: 1;
+  }
+  
+  .action-btn {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .todo-text {
+    font-size: 0.95rem;
+  }
+}
+
